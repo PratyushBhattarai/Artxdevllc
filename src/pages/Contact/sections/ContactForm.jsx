@@ -5,6 +5,17 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useRegion } from '../../../context/RegionContext';
 import { OFFICES } from '../../../data/offices';
 import Arrow from '../../../components/Arrow';
+import Turnstile from '../../../components/Turnstile';
+
+// Cloudflare Turnstile site key (public) – set VITE_TURNSTILE_SITE_KEY in .env.
+// On your computer (npx vite dev) Cloudflare's test key is used, because the real key only
+// works on artxdevllc.com. The built site for cPanel always uses the real key.
+const TURNSTILE_SITE_KEY = import.meta.env.DEV
+  ? '1x00000000000000000000AA'
+  : import.meta.env.VITE_TURNSTILE_SITE_KEY || '';
+// The PHP file on cPanel that checks the captcha and emails artxdevllc@gmail.com
+const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT || '/sendmail.php';
+const FALLBACK_EMAIL = 'artxdevllc@gmail.com';
 
 const faqs = [
   { q: "How long does it take to build a website?", a: "Most basic websites take 2-3 weeks, e-commerce stores take 3-4 weeks, and enterprise solutions take 4-8 weeks depending on complexity. We'll provide a detailed timeline during our initial consultation." },
@@ -35,6 +46,9 @@ const ContactForm = () => {
   const office = OFFICES[region] || OFFICES.Nepal;
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [formError, setFormError] = useState('');
+  const [captchaToken, setCaptchaToken] = useState('');
+  const [captchaReset, setCaptchaReset] = useState(0);
   const [activeFaq, setActiveFaq] = useState(null);
 
   // Coming from a package's button (/contact?plan=...): the plan is already chosen,
@@ -53,16 +67,41 @@ const ContactForm = () => {
     return () => clearTimeout(t);
   }, [selectedPlan]);
 
-  const handleSubmit = (e) => {
+  // Send the form to sendmail.php (it checks the captcha, then emails the team)
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
+    const form = e.currentTarget;
+    setFormError('');
 
-    // Simulate a network request (Replace with your actual fetch to sendmail.php)
-    // const data = new FormData(e.target);  ← every field has a "name", so this works
-    setTimeout(() => {
+    if (!TURNSTILE_SITE_KEY) {
+      setFormError(`The security check is not set up yet. Please email us at ${FALLBACK_EMAIL}.`);
+      return;
+    }
+    if (!captchaToken) {
+      setFormError('Please complete the security check above the button.');
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const data = new FormData(form);
+      data.set('cf-turnstile-response', captchaToken);
+      const res = await fetch(CONTACT_ENDPOINT, { method: 'POST', body: data });
+      const json = await res.json().catch(() => null);
+      if (res.ok && json?.ok) {
+        form.reset();
+        setIsSuccess(true);
+      } else {
+        setFormError(json?.error || `We couldn't send your message. Please email us at ${FALLBACK_EMAIL}.`);
+      }
+    } catch {
+      setFormError(`We couldn't reach the server. Please check your connection or email us at ${FALLBACK_EMAIL}.`);
+    } finally {
       setIsSubmitting(false);
-      setIsSuccess(true);
-    }, 1500);
+      // a captcha token works only once, so get a fresh check
+      setCaptchaToken('');
+      setCaptchaReset((n) => n + 1);
+    }
   };
 
   return (
@@ -90,7 +129,7 @@ const ContactForm = () => {
                   </svg>
                   <h3>Message sent!</h3>
                   <p>Thank you! Your message has been sent successfully. We'll get back to you soon.</p>
-                  <button type="button" className="ax-btn ax-btn--outline" onClick={() => setIsSuccess(false)}>
+                  <button type="button" className="ax-btn ax-btn--outline" onClick={() => { setIsSuccess(false); setFormError(''); }}>
                     Send another message
                   </button>
                 </div>
@@ -168,6 +207,16 @@ const ContactForm = () => {
                       <span>I agree to receive SMS messages from ArtxDev... (Standard rates apply). View <Link to="/privacy">Privacy Policy</Link> & <Link to="/sms">SMS Terms</Link>.</span>
                     </label>
                   </div>
+
+                  {/* Hidden field – real people never fill it, spam bots do */}
+                  <input type="text" name="website" tabIndex={-1} autoComplete="off" className="cf-hp" aria-hidden="true" />
+
+                  {/* Cloudflare security check */}
+                  <div className="cf-captcha">
+                    <Turnstile siteKey={TURNSTILE_SITE_KEY} onToken={setCaptchaToken} resetKey={captchaReset} theme="dark" />
+                  </div>
+
+                  {formError && <p className="cf-error" role="alert">{formError}</p>}
 
                   {/* Submit Button */}
                   <button type="submit" disabled={isSubmitting} className={`cf-submit${isSubmitting ? ' is-loading' : ''}`}>
@@ -378,6 +427,14 @@ const ContactForm = () => {
           .cf-check a:hover { color: #00A3FF; }
 
           /* Submit */
+          /* captcha + error message */
+          .cf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+          .cf-captcha { min-height: 65px; margin-top: 0.25rem; }
+          .cf-error {
+            margin: 0; padding: 0.75rem 1rem; border-radius: 10px;
+            background: rgba(255, 80, 80, 0.08); border: 1px solid rgba(255, 80, 80, 0.35);
+            color: #FF9A9A; font-family: 'Hind', sans-serif; font-size: 0.9rem; line-height: 1.5;
+          }
           .cf-submit {
             position: relative; overflow: hidden; isolation: isolate;
             display: flex; align-items: center; justify-content: center; gap: 10px;

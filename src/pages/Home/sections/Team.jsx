@@ -23,9 +23,9 @@ const teamMembers = [
   { num: '04', name: 'Pratyush Bhattarai', title: 'Developer', desc: 'Builds and ships features across our web projects.', image: pratyushImg, pos: 'center 30%',
     phone: '+9779823325453', email: 'pbhattrai140@gmail.com' },
   { num: '05', name: 'Sumeet', title: 'Developer', desc: 'Builds and ships features across our web projects.', image: sumeetImg, pos: 'center 40%' },
-  { num: '06', name: 'Subash Ray', title: 'SEO Specialist', desc: 'Optimizes our web projects for search engines and user experience.', image: SubashRayImg, pos: 'center 40%',
+  
    
-  }
+  
 
   
 ];
@@ -136,7 +136,7 @@ const Team = () => {
           </h2>
           <div data-reveal="right">
             <Link to="/team" className="ax-link ax-link--ink">
-              Learn More <span className="ax-link-arrow ax-link-arrow--diag"><Arrow dir="up-right" /></span>
+              Meet the Team <span className="ax-link-arrow ax-link-arrow--diag"><Arrow dir="up-right" /></span>
             </Link>
           </div>
         </div>

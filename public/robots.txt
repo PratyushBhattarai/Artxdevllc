@@ -1,0 +1,6 @@
+# robots.txt for artxdevllc.com – lets search engines crawl the whole site
+User-agent: *
+Allow: /
+Disallow: /sendmail.php
+
+Sitemap: https://artxdevllc.com/sitemap.xml

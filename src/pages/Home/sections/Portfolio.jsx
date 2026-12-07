@@ -163,7 +163,7 @@ const Portfolio = () => {
         {/* See More Button */}
         <div className="pf-more" data-reveal="up">
           <Link to="/portfolio" className="ax-btn ax-btn--ink">
-            See More <span className="ax-btn-arrow"><Arrow /></span>
+            See All Projects <span className="ax-btn-arrow"><Arrow /></span>
           </Link>
         </div>
       </section>

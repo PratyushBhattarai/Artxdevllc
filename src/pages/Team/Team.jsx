@@ -2,6 +2,7 @@
 //
 // Our Team page – clean, minimal, black & white with an electric-blue touch.
 //   1. Hero (black)        – headline, short intro, team avatars + quick facts
+//   – Group photo (white)  – the whole team together
 //   2. Leadership (white)  – founder spotlight with photo and message
 //   3. The team (black)    – filterable grid (All / Engineering / Sales / SEO)
 //   4. How we work (white) – four short principles
@@ -19,7 +20,8 @@ import prashantImg from '../../assets/team/prashant.jpg';
 import ankitImg from '../../assets/team/ankit.jpg';
 import pratyushImg from '../../assets/team/pratyush.jpg';
 import sumeetImg from '../../assets/team/sumeet.jpeg';
-import SubashRayImg from '../../assets/team/Subash.jpeg';
+import teamGroupImg from '../../assets/team/team-group.jpg'; // the whole team together
+
 /* ===================== EDIT THE TEAM HERE ===================== */
 const LEADER = {
   name: 'Rabin Lamichhane, (Raybeen)',
@@ -36,9 +38,7 @@ const MEMBERS = [
   { name: 'Pratyush Bhattarai', title: 'Developer · Sales', teams: ['Engineering', 'Sales'], image: pratyushImg, pos: 'center 30%' },
   { name: 'Rabin Lamichhane', title: 'Project Manager', teams: ['Sales'], image: raybeenImg, pos: 'center 40%' },
   { name: 'Sumeet', title: 'Developer', teams: ['Engineering'], image: sumeetImg, pos: 'center 40%' },
-  // SEO – add photos/names when ready (a silhouette shows until then)
-  { name: 'Subash Ray', title: 'SEO Specialist', teams: ['SEO'], image: SubashRayImg, pos: 'center 40%' },
-  { name: 'Content Strategist', title: 'Coming soon', teams: ['SEO'], image: null },
+  
 ];
 
 const PRINCIPLES = [
@@ -82,7 +82,8 @@ const Team = () => {
   const countFor = (t) => (t === 'All'
     ? new Set(MEMBERS.map((m) => m.name)).size
     : MEMBERS.filter((m) => m.teams.includes(t)).length);
-  const faces = [LEADER, ...MEMBERS.filter((m) => m.image && m.name !== LEADER.name)];
+  // one face per photo – the same person never shows twice, even if their name is written differently
+  const faces = [LEADER, ...MEMBERS].filter((p, i, all) => p.image && all.findIndex((x) => x.image === p.image) === i);
 
   return (
     <main className="tm2">
@@ -110,13 +111,43 @@ const Team = () => {
               ))}
             </div>
             <div className="tm2-facts">
-              <span><strong>{String(new Set(MEMBERS.filter((m) => m.image).map((m) => m.name)).size).padStart(2, '0')}</strong> core members</span>
+              <span><strong>{String(faces.length).padStart(2, '0')}</strong> core members</span>
               <span className="tm2-dot" aria-hidden="true" />
               <span><strong>02</strong> countries</span>
               <span className="tm2-dot" aria-hidden="true" />
               <span><strong>03</strong> teams</span>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* ===================== GROUP PHOTO ===================== */}
+      <section className="tm2-group">
+        <div className="tm2-wrap">
+          <div className="tm2-group-head">
+            <motion.p className="tm2-eyebrow tm2-eyebrow--dark" {...reveal(0)}>All of us</motion.p>
+            <motion.h2 className="tm2-h2 tm2-h2--dark" {...reveal(0.08)}>
+              This is our team<span className="tm2-accent">.</span>
+            </motion.h2>
+            <motion.p className="tm2-group-sub" {...reveal(0.14)}>
+              The {faces.length} people who design, build and look after every ARTX project.
+            </motion.p>
+          </div>
+
+          <motion.figure
+            className="tm2-group-photo"
+            onContextMenu={blockSave}
+            initial={{ opacity: 0, y: 30, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+            transition={{ duration: 1, ease: EASE, delay: 0.1 }}
+          >
+            <img src={teamGroupImg} alt="The ARTX Dev team together" loading="lazy" draggable={false} />
+            <figcaption className="tm2-group-caption">
+              <span className="tm2-group-count"><strong>{String(faces.length).padStart(2, '0')}</strong> members</span>
+              <span className="tm2-group-tag">One team · Nepal &amp; USA</span>
+            </figcaption>
+          </motion.figure>
         </div>
       </section>
 
@@ -330,6 +361,37 @@ const styles = `
   .tm2-facts strong { color: #FFFFFF; font-weight: 600; margin-right: 4px; }
   .tm2-dot { width: 4px; height: 4px; border-radius: 50%; background: #444444; }
 
+  /* ===================== GROUP PHOTO ===================== */
+  .tm2-group { background: #FFFFFF; padding: 6.5rem 0 1rem; }
+  .tm2-group-head { max-width: 640px; margin-bottom: 2.5rem; }
+  .tm2-group-sub { margin: 1rem 0 0; color: #666666; font-family: 'Inter', sans-serif; font-size: 1.05rem; line-height: 1.7; }
+  .tm2-group-photo {
+    position: relative; margin: 0; overflow: hidden; border-radius: 28px;
+    aspect-ratio: 16 / 9; background: #EDEDED;
+    -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
+    box-shadow: 0 40px 80px -50px rgba(0,0,0,0.45);
+  }
+  .tm2-group-photo img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block;
+    pointer-events: none; -webkit-user-drag: none; -webkit-touch-callout: none;
+    transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tm2-group-photo:hover img { transform: scale(1.03); }
+  .tm2-group-caption {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+    padding: 2.5rem 1.75rem 1.4rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    color: #FFFFFF; font-family: 'Hind', sans-serif; font-size: 0.95rem;
+  }
+  .tm2-group-count strong { font-family: 'Kantumruy Pro', sans-serif; font-size: 1.4rem; margin-right: 6px; }
+  .tm2-group-tag {
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    font-size: 0.8rem; letter-spacing: 1px;
+  }
+
   /* ===================== LEADERSHIP ===================== */
   .tm2-lead { background: #FFFFFF; padding: 7rem 0; }
   .tm2-lead-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 5rem; align-items: center; }
@@ -451,6 +513,12 @@ const styles = `
   @media (max-width: 768px) {
     .tm2-hero { padding: 5rem 0 4.5rem; }
     .tm2-lead, .tm2-team, .tm2-values { padding: 4.5rem 0; }
+    .tm2-group { padding: 4.5rem 0 0.5rem; }
+    .tm2-group-head { margin-bottom: 1.75rem; }
+    .tm2-group-photo { aspect-ratio: 4 / 3; border-radius: 18px; }
+    .tm2-group-caption { padding: 2rem 1rem 0.9rem; font-size: 0.85rem; }
+    .tm2-group-count strong { font-size: 1.15rem; }
+    .tm2-group-tag { font-size: 0.7rem; padding: 4px 10px; }
     .tm2-cta { padding: 4.5rem 0; }
     .tm2-lead-grid { grid-template-columns: 1fr; gap: 2.5rem; }
     .tm2-lead-photo { aspect-ratio: 1 / 1; }

@@ -14,8 +14,9 @@ import logoHabiff from '../../assets/brand7.png';
 import logoCarolinaStump from '../../assets/barnd8.png';
 // Logos taken from each company's own website
 import logoDeConstruction from '../../assets/de-construction-logo.png';
-import logoTotalLandscape from '../../assets/total-landscape-solutions-logo.png';
+import logoTotalLandscape from '../../assets/image.webp';
 import logoMitchells from '../../assets/mitchells-logo.png';
+import logoRRLCLLC from '../../assets/RRLCLLC.jpg';
 import Arrow from '../../components/Arrow';
 
 // "Other projects we've built" – logo + short description; clicking a card opens the live website
@@ -34,6 +35,8 @@ const otherProjects = [
     desc: 'A landscaping and outdoor services website with clear service pages and an easy quote request for new clients.' },
   { name: "Mitchell's Handyman Service", url: 'https://mitchellshandymanservice.com/', logo: logoMitchells,
     desc: 'A website for a trusted handyman in Richlands, NC – drywall, painting, decks, fencing and pressure washing, with a project gallery and quick quote requests.' },
+  { name: 'RRLCLLC', url: 'https://rrlcllc.com/', logo: logoRRLCLLC,
+    desc: 'A professional website for RRLCLLC, showcasing their services and completed projects.' },
   // A project without a logo file shows a name tile instead. Add  logo: yourImport  to use an image,
   // and optionally  mark: 'AB'  to choose the letters on the name tile.
 ];

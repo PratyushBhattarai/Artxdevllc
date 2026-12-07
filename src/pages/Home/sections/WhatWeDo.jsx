@@ -73,7 +73,7 @@ const WhatWeDo = () => {
 
           <div data-reveal="up">
             <Link to="/services" className="ax-btn ax-btn--ink wwd-btn">
-              Learn More <span className="ax-btn-arrow"><Arrow /></span>
+              Explore Our Services <span className="ax-btn-arrow"><Arrow /></span>
             </Link>
           </div>
         </div>

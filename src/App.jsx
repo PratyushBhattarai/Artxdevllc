@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
+import Seo from './components/Seo';
 import { RegionProvider } from './context/RegionContext';
 
 // Pages
@@ -24,6 +25,7 @@ function App() {
     <RegionProvider>
     <Router>
       <ScrollToTop />
+      <Seo />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />

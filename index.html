@@ -2,14 +2,93 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ===== SEO: title + description (each page updates these, see src/components/Seo.jsx) ===== -->
+    <title>ARTX Dev | Web Design, Development &amp; AI Automation – Nepal &amp; USA</title>
+    <meta
+      name="description"
+      content="ARTX Dev builds premium websites, web apps, mobile apps and AI automation for growing businesses. Senior design and development teams in Nepal and the USA."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://artxdevllc.com/" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="author" content="ARTX Dev" />
+
+    <!-- ===== Icons ===== -->
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>artxdevllc</title>
+
+    <!-- ===== Social sharing (Facebook, LinkedIn, WhatsApp, X) ===== -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ARTX Dev" />
+    <meta property="og:url" content="https://artxdevllc.com/" />
+    <meta property="og:title" content="ARTX Dev | Web Design, Development & AI Automation" />
+    <meta
+      property="og:description"
+      content="Premium websites, web apps, mobile apps and AI automation for growing businesses – built by our teams in Nepal and the USA."
+    />
+    <meta property="og:image" content="https://artxdevllc.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ARTX Dev logo" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ARTX Dev | Web Design, Development & AI Automation" />
+    <meta
+      name="twitter:description"
+      content="Premium websites, web apps, mobile apps and AI automation for growing businesses."
+    />
+    <meta name="twitter:image" content="https://artxdevllc.com/og-image.jpg" />
+
+    <!-- ===== Business details for Google (structured data) ===== -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "ARTX Dev",
+        "legalName": "Artx Dev LLC",
+        "url": "https://artxdevllc.com/",
+        "logo": "https://artxdevllc.com/icon-512.png",
+        "image": "https://artxdevllc.com/og-image.jpg",
+        "description": "Web design, web and mobile app development, digital marketing and AI automation for growing businesses.",
+        "email": "artxdevllc@gmail.com",
+        "sameAs": [
+          "https://www.linkedin.com/in/artx-dev-llc-467b87398/",
+          "https://www.instagram.com/artx_dev/",
+          "https://www.instagram.com/artxdevai/",
+          "https://www.facebook.com/share/1cXrkRp565/"
+        ],
+        "address": [
+          {
+            "@type": "PostalAddress",
+            "streetAddress": "30 N Gould St Ste R",
+            "addressLocality": "Sheridan",
+            "addressRegion": "WY",
+            "postalCode": "82801",
+            "addressCountry": "US"
+          },
+          {
+            "@type": "PostalAddress",
+            "streetAddress": "Shital Height",
+            "addressLocality": "Lalitpur",
+            "addressCountry": "NP"
+          }
+        ],
+        "contactPoint": [
+          { "@type": "ContactPoint", "telephone": "+1-334-218-4725", "contactType": "customer service", "areaServed": "US" },
+          { "@type": "ContactPoint", "telephone": "+977-9714511587", "contactType": "customer service", "areaServed": "NP" }
+        ]
+      }
+    </script>
   </head>
   <body>
+    <noscript>
+      ARTX Dev – web design, web &amp; mobile app development and AI automation for growing businesses.
+      Please enable JavaScript to view this website, or email us at artxdevllc@gmail.com.
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
